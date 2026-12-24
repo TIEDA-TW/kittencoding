@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>小遊戲試玩</title><link rel="stylesheet" href="../css/site.css"></head>
+<body style="margin:0"><div id="g" style="width:100%"></div>
+<script type="module">
+const q = new URLSearchParams(location.search), id = (q.get('g') || 'c01').replace(/[^a-c0-9]/g, ''); window.__seed = +(q.get('seed') || 7);
+const { mount } = await import('../js/engine.js'), d = (await import(`../games/${id}.js`)).default;
+await mount(document.getElementById('g'), d, { base: '../', test: q.has('test') }); window.__ready = 1;
+</script></body></html>

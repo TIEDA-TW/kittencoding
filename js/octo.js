@@ -1,0 +1,10 @@
+// 章魚主角（取自影片）：原點在頭部中央，頭頂約 y -205、觸手到 y 226、左右約 ±235。用 at(x, y, 倍率, 0, () => octo(t, {...})) 畫
+import * as K from './kit.js';
+const { S, el, fill, line, lg, lerp, sin } = K, INK = '#2D2145', TENT = ['#76C143', '#F4C63D', '#F58BB5', '#F6822E', '#5CC5A7', '#2DB3EA', '#6B63B5', '#F6822E'];
+export function octo(t, o = {}) { // look:[x,y] 眼睛看的方向；up 0～1 舉手；blink 1＝閉眼笑；talk 0～1 張嘴；lean 觸手往反方向飄
+  const { look = [0.25, -0.2], talk = 0, up = 0, blink = 0, lean = 0 } = o, T = [[-60, 40, -235, 22], [-52, 60, -195, 120], [-34, 70, -120, 190], [-12, 74, -42, 226], [12, 74, 48, 214], [34, 70, 118, 188], [52, 60, 192, 118], [60, 40, 235, 22]], c = K.c;
+  for (const i of [0, 7, 1, 6, 4, 3, 2, 5]) { const [bx, by, tx0, ty0] = T[i], s = Math.sign(tx0), tx = tx0 + 12 * sin(t, 0.55, i * 0.17) - lean * 90, ty = ty0 + 12 * sin(t, 0.7, i * 0.23) - up * (150 + ((20 * i) % 60)), p = new Path2D(); p.moveTo(bx, by); p.bezierCurveTo(bx + (tx - bx) * 0.42, by + (ty - by) * 0.05 + 6, tx - s * 14, ty - 78 * (1 - Math.abs(tx - bx) / 420), tx, ty); line(p, INK, 66); line(p, TENT[i], 52); c.save(); c.translate(-s * 5, -11); line(p, 'rgba(255,255,255,.28)', 8); c.restore(); }
+  const sq = 1 + talk * 0.035; c.save(); c.scale(1 / sq, sq); const head = S('M-122 52 C-150 -60 -120 -205 0 -205 C120 -205 150 -60 122 52 C90 96 -90 96 -122 52 Z'); line(head, '#4B3C73', 9); fill(head, lg(-205, 90, '#3B2C5C', '#251A3B')); c.save(); c.rotate(0.42); fill(el(-108, -88, 17, 38), '#7A6CC0'); c.restore(); fill(el(-86, -62, 9, 9), '#7A6CC0');
+  for (const s of [-1, 1]) { const x = s * 76, y = 26, e = el(x, y, 62); line(e, INK, 12); fill(e, '#fff'); if (blink > 0.5) line(S(`M${x - 32} ${y + 10} Q${x} ${y - 34} ${x + 32} ${y + 10}`), INK, 13); else { fill(el(x + look[0] * 24, y + look[1] * 24, 42), INK); fill(el(x + look[0] * 24 + 15, y + look[1] * 24 - 15, 15), '#fff'); fill(el(x + look[0] * 24 - 12, y + look[1] * 24 + 16, 6), 'rgba(255,255,255,.7)'); } }
+  fill(el(0, 72, 15 + talk * 4, 6 + talk * 20), '#F58BB5'); c.restore();
+}
