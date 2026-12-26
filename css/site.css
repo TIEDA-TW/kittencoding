@@ -29,6 +29,9 @@ canvas:focus-visible { outline-offset: -4px; }
 .hero .from { color: var(--dim); margin-top: 18px; } .from a { text-underline-offset: 4px; }
 .acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
+/* 互動影片 */
+.film { display: grid; grid-template-columns: 210px minmax(0, 27em); justify-content: center; align-items: center; gap: 44px; padding: 10px 0 56px; } .film .shot img { width: 100%; height: auto; border-radius: 20px; } .film h2 { font-size: clamp(26px, 3.6vw, 36px); } .film p { margin: 12px 0 20px; } .film h2 span { display: inline-block; } .head .tofilm { margin-top: 16px; }
+
 /* 課程牆 */
 .wall { background: var(--sky); padding: 46px 0 60px; } .wall header { display: flex; justify-content: space-between; align-items: end; gap: 14px 30px; flex-wrap: wrap; margin-bottom: 24px; } .wall h2, .org h2 { font-size: clamp(26px, 3.6vw, 36px); }
 .bank { display: flex; align-items: center; gap: 10px; color: var(--deep); font-size: 19px; } .bank svg { width: 30px; height: 30px; }
@@ -69,6 +72,6 @@ canvas:focus-visible { outline-offset: -4px; }
   .duo { flex-direction: column; align-items: center; gap: 30px; } .vid { width: min(340px, 78vw); } .gm-box { width: min(560px, 100%); } .more, .org .wrap { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) {
-  body { font-size: 16.5px; } .wrap { width: calc(100% - 28px); } .top img { width: 150px; } .top nav { gap: 15px; } .top nav a { font-size: 16px; } .grid { grid-template-columns: 1fr 1fr; gap: 22px 13px; } .card h3 { font-size: 17.5px; } .card .gm { padding: 5px 6px 5px 11px; font-size: 14px; } .card .st svg { width: 13px; height: 13px; } #stage { aspect-ratio: 900 / 560; } .ask { border-radius: 28px; padding: 12px; } .ask span { width: 100%; margin: 0; } .ask button { min-width: 38px; padding: 0 8px; }
+  .film { grid-template-columns: 38% 1fr; gap: 18px; padding-bottom: 40px; } body { font-size: 16.5px; } .wrap { width: calc(100% - 28px); } .top img { width: 150px; } .top nav { gap: 15px; } .top nav a { font-size: 16px; } .grid { grid-template-columns: 1fr 1fr; gap: 22px 13px; } .card h3 { font-size: 17.5px; } .card .gm { padding: 5px 6px 5px 11px; font-size: 14px; } .card .st svg { width: 13px; height: 13px; } #stage { aspect-ratio: 900 / 560; } .ask { border-radius: 28px; padding: 12px; } .ask span { width: 100%; margin: 0; } .ask button { min-width: 38px; padding: 0 8px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
